@@ -46,6 +46,10 @@ overrides:
   # Keep the test pool's Wrangler/Miniflare/workerd stack aligned with the workspace toolchain.
   '@cloudflare/vitest-plugin>miniflare': "catalog:"
   '@cloudflare/vitest-plugin>wrangler': "catalog:"
+  # GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f, and GHSA-m6qr-m48x-3xhh.
+  "cross-spawn@>=7.0.0 <7.1.2": "7.1.2"
+  # GHSA-37g9-w4hg-h9qr: bound ws 8.x automatic Pong buffering.
+  "ws@>=8.0.0 <8.23.0": "8.23.0"
   # Vitest peers can resolve vite@latest, so the version is pinned rather than ranged. Points at the
   # catalog so this and the manifests can't disagree: a catalog only covers what a workspace
   # manifest declares itself, and the override is what reaches vite as somebody else's peer.
